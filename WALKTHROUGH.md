@@ -65,7 +65,7 @@ Walker 0 ends with cost 2. Its path is **9, 2, 8, 3, 7, 5, 6**: it skipped dot 1
 Use the walkers that start at offsets −(k−1) to k − 1. Suppose all of them finish with cost k or more. We count how much work that takes.
 
 1. **Give each walker lives.** A walker with cost v has (k − v)/2 lives, rounded up, and none once v reaches k. With k = 3, the walkers above start with 1, 1, 2, 1, 1 lives, which is 6 in total. In general the total is k(k+1)/2.
-2. **One red edge takes at most one life in total.** A walker's cost and offset are always both even or both odd. The two walkers that are hit stand on neighbouring offsets, so one has an even cost and the other an odd cost. Because of the division by 2, raising the cost by 1 removes a life in only one of these two cases.
+2. **One red edge takes at most one life in total.** A walker's cost and offset are always both even or both odd. The two walkers that are hit stand on neighboring offsets, so one has an even cost and the other an odd cost. Because of the division by 2, raising the cost by 1 removes a life in only one of these two cases.
 3. **Few red edges can take a life.** Only edges whose left end z satisfies 2z ≤ N + k − 1 can do it. After that, r is so large that only walkers with no lives left can be hit. Each dot z has at most one red edge to its right, so there are at most (N + k − 1)/2 such edges.
 
 To take every life, the opponent needs k(k+1)/2 ≤ (N + k − 1)/2. That simplifies to N ≥ k² + 1. So if N ≤ k², some walker keeps a life, and its cost is at most k − 1.

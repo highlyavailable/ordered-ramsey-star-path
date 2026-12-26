@@ -1,4 +1,4 @@
-// explicit colouring chi_k: x in block i (offset j, 0<=j<k-i) red to y=M+1+i-j-x 
+// explicit coloring chi_k: x in block i (offset j, 0<=j<k-i) red to y=M+1+i-j-x 
 // general N: M=N (ralt, k=isqrt(N-1)), M=N+1 (alt, k=isqrt(N)).  prints failures only.
 #include <stdio.h>
 #include <string.h>
@@ -12,7 +12,7 @@ void fill(){for(int x=N;x>=0;x--)for(int y=x+1;y<=N+1;y++){int b=(x+1<y)?memo[x+
 int isq(int n){int s=0;while((s+1)*(s+1)<=n)s++;return s;}
 int main(int c,char**a){int M=atoi(a[1]);int bad=0;for(int kind=0;kind<2;kind++)for(N=kind?1:2;N<=M;N++){
  int k=kind?isq(N-1):isq(N);memset(r,0,sizeof r);
- int M1=kind?N:N+1; // ralt: M1=N ; alt: colour [N+1], drop N+1, recolour {1,N}
+ int M1=kind?N:N+1; // ralt: M1=N ; alt: color [N+1], drop N+1, recolor {1,N}
  {int x=1;for(int i=0;i<k;i++)for(int j=0;j<k-i;j++,x++){int y=M1+1+i-j-x;if(!(x<y&&y<=M1)){printf("bad edge N=%d\n",N);return 1;}r[x]=y;}
   if(!kind){if(r[1]!=M1)return 2;r[1]=N; for(x=2;x<M1;x++)if(r[x]==M1)return 3;}}
  fill();int q=0;if(kind){for(int y=1;y<=N;y++){int t=1+F(0,y);if(t>q)q=t;}}else q=F(0,N+1);
