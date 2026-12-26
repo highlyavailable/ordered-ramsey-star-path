@@ -3,7 +3,6 @@
 **Paper:** [PDF](paper/note.pdf), archived at [doi:10.5281/zenodo.25647447](https://doi.org/10.5281/zenodo.25647447)
 
 This repository holds the paper, a Lean 4 proof of its formulas and the check programs.
-[WALKTHROUGH.md](WALKTHROUGH.md) explains the proof in plain language.
 
 S_3^sc is the star on three ordered vertices centered at the smallest one, and R_ord is the ordered Ramsey number. P_b^alt visits 1, b, 2, b-1, ..., and P_b^ralt is its mirror image.
 
