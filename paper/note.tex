@@ -1,0 +1,177 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,enumitem}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Ordered Ramsey numbers of a three-vertex star versus alternating paths},pdfauthor={Peter W. Bryant}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\alt}{\mathrm{alt}}\newcommand{\ralt}{\mathrm{ralt}}
+\newcommand{\Ro}{R_{\mathrm{ord}}}\newcommand{\Sc}{S_3^{\mathrm{sc}}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+
+\title{\vspace{-3.5em}Ordered Ramsey numbers of a three-vertex star\\ versus alternating paths}
+\author{Peter W. Bryant\\[0.3em] \small Georgia Institute of Technology\\ \small\href{mailto:peter.bryant@gatech.edu}{\nolinkurl{peter.bryant@gatech.edu}}}
+\date{\vspace{-2em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent The ordered Ramsey number $\Ro(G,H)$ is the smallest $N$ such that every red/blue edge-coloring of the complete graph on $1<2<\dots<N$ contains a red copy of $G$ or a blue copy of $H$ with the vertices in the same order.
+Let $\Sc$ be the three-vertex star centered at its first vertex, and let $P_b^{\alt}$ be the alternating path $1,b,2,b-1,\dots$ on $b$ vertices. We prove that $\Ro(\Sc,P_b^{\alt})=b+\floor{\frac12+\sqrt b}$ for $b\ge2$, which is the $b$-th positive nonsquare,
+and we determine the numbers for the reverse alternating path as well. This gives formulas for four rows of values computed by Ba\v si\'c, Damnjanovi\'c, Stevanovi\'c and Sto\v si\'c. Both formulas are formalized in Lean~4.
+\end{abstract}
+
+\noindent\textbf{Keywords:} ordered Ramsey number, alternating path, star, formal proof.\\
+\textbf{Mathematics Subject Classification (2020):} 05D10, 05C55, 05C38, 68V20.
+
+\section{Introduction}
+All graphs have vertex set $1<2<\dots<n$ (in~\cite{BDSS} the vertices are numbered from~$0$), and copies of graphs preserve the order. The \emph{ordered Ramsey number} $\Ro(G,H)$ is the smallest $N$ such that every red/blue coloring of the edges of $K_N$ contains a red
+copy of $G$ or a blue copy of $H$; see~\cite{BCKK,CFLS} for background. Let $\Sc$ be the \emph{start-central star} on three vertices, whose center is vertex~$1$. The \emph{alternating path} $P_b^{\alt}$ visits $1,b,2,b-1,\dots$, and
+the \emph{reverse alternating path} $P_b^{\ralt}$ is its mirror image, visiting $b,1,b-1,2,\dots$.
+
+Ba\v si\'c, Damnjanovi\'c, Stevanovi\'c and Sto\v si\'c~\cite{BDSS} computed tables of small ordered Ramsey numbers. For stars versus alternating paths, and for alternating paths versus each other, they report no easily
+discernible pattern. We determine the first row of each of these tables, where the red graph has three vertices. These ordered Ramsey numbers exceed $b$ by about $\sqrt b$, whereas the cyclic Ramsey numbers of the same pairs are only $b$ or $b+1$ \cite[Theorem~1.3]{DFMM}, \cite[Theorem~2.4]{KPY}.
+
+\begin{theorem}\label{main}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item For $b\ge2$, $\Ro(\Sc,P_b^{\alt})=b+\floor{\frac12+\sqrt b}$. This is the $b$-th positive integer that is not a square.
+\item For $b\ge1$, $\Ro(\Sc,P_b^{\ralt})=b+\floor{\frac12+\sqrt{b-1}}$. This is the $b$-th positive integer that is not of the form $i^2+1$ with $i\ge1$.
+\end{enumerate}
+\end{theorem}
+
+Since $\Sc=P_3^{\ralt}$, reversing the order of the vertices gives two more formulas.
+
+\begin{corollary}\label{alt}
+$\Ro(P_3^{\alt},P_b^{\ralt})=b+\floor{\frac12+\sqrt b}$ for $b\ge2$, and $\Ro(P_3^{\alt},P_b^{\alt})=b+\floor{\frac12+\sqrt{b-1}}$ for $b\ge1$.
+\end{corollary}
+
+Theorem~\ref{main} and Corollary~\ref{alt} agree with all $64$ values in the corresponding first rows of Tables 4, 7, 12 and 13 of~\cite{BDSS}, which reach $b=22$, $20$, $15$ and $15$.
+
+\paragraph{Path form.} Equivalently, for $N\ge2$ every coloring of $K_N$ without a red $\Sc$ has a blue $P_n^{\alt}$ with $n=N-\floor{\sqrt N}$ and a blue $P_n^{\ralt}$ with $n=N-\floor{\sqrt{N-1}}$, and neither value of $n$ can be increased.
+Indeed, the Ramsey numbers increase with $b$, so each $n$ is the number of $b\ge1$ for which the Ramsey number is at most $N$. For $b=1$ both Ramsey numbers are~$1$.
+
+\paragraph{Earlier work.} We found no formula for these numbers in the literature. Damnjanovi\'c and \DJ or\dj evi\'c~\cite{DD} list the ordered Ramsey numbers of alternating paths versus stars among those with no known or conjectured general formula.
+Our values agree with the computer certificates in~\cite{Z3}, which cover $\Ro(\Sc,P_b^{\alt})$ for $3\le b\le20$. The upper bound $2b-1$ for both numbers in Theorem~\ref{main} follows from~\cite[Theorem~4.24]{BDSS}, since both paths are subgraphs of $K_b$.
+Kucheriya, Lo, Petr, Sgueglia and Yan~\cite[Theorem~2]{KLPSY} determined the maximum number of edges of an ordered graph without a $P_n^{\alt}$. A coloring without a red $\Sc$ has at most $N-1$ red edges, so their theorem gives a blue alternating path that misses about $\sqrt{2N}$ vertices. In the worst case the exact number is $\floor{\sqrt N}$.
+
+\section{Reformulation}
+A coloring is \emph{good} if it has no red $\Sc$, that is, if every vertex $z$ has at most one red edge $zw$ with $w>z$. A \emph{ralt-path} is a sequence $q_0,p_1,q_1,p_2,q_2,\dots$, stopping anywhere, with
+$p_1<p_2<\dots<q_2<q_1<q_0$ and consecutive vertices joined in blue. The ralt-paths on $n$ vertices are exactly the blue copies of $P_n^{\ralt}$. The $p_m$ are its \emph{left} and the $q_m$ its \emph{right} vertices.
+An \emph{alt-path} $p_1,q_1,p_2,\dots$ is defined in the same way but starts at a left vertex; the alt-paths on $n$ vertices are exactly the blue copies of $P_n^{\alt}$. Initial segments of ralt-paths and alt-paths are again ralt-paths and alt-paths.
+A path \emph{misses} the vertices of $K_N$ that are not on it.
+
+\begin{proposition}\label{U} Let $k\ge1$ and $N\le k^2$. Every good coloring of $K_N$ has a ralt-path that misses at most $k-1$ vertices.\end{proposition}
+\begin{proposition}\label{L} Let $k\ge1$ and $N\ge k^2+1$. Some good coloring $\chi_{N,k}$ of $K_N$ has the property that every ralt-path misses at least $k$ vertices.\end{proposition}
+
+\section{Proof of Proposition~\ref{U}}
+We may lower $k$ so that $(k-1)^2+1\le N\le k^2$; then $N\ge k$. Fix a good coloring. If $z$ has a red edge $zw$ with $w>z$, put $r_z=z+w-N-1$, so that
+\begin{equation}\label{r} 2z-N\le r_z\le z-1. \end{equation}
+
+The idea is to walk inward from both ends of $[1,N]$, alternating between right and left. A walk that has missed $s$ vertices on the left and $u$ on the right has \emph{offset} $s-u$ and \emph{cost} $s+u$. If it stands on the right vertex $y$ and $z$ is the next vertex on the left, then
+$y=N+1+(s-u)-z$. So a red edge $zw$ matters at only two offsets. At offset $r_z$ the walk stands on $w$, cannot step to $z$, and misses $z$. At offset $r_z+1$ it stands on $w+1$, steps to $z$, cannot step on to $w$, and misses $w$. So the two offsets are exchanged and both costs go up by~$1$.
+We start one walk at every offset and show that one of them stays cheap. Token $j$ below is the walk that starts at offset $j$ (and that also misses $N$ if $j>0$ and $jN$ is red); its position is the offset and its value is the cost.
+
+\paragraph{Tokens.} For every integer $j$ put a token, called token $j$, on position $j$ of $\mathbb Z$ and give it the value $|j|$. At step $z=1,\dots,N$, if $r_z$ is defined, the tokens on positions $r_z$ and $r_z+1$ change
+places and both their values go up by $1$. Nothing else changes. So distinct tokens are always on distinct positions, and a token of value $v$ on position $t$ satisfies $v\ge|t|$ and $v\equiv t\pmod2$.
+
+\begin{example} Let $N=9$, $k=3$, and let the red edges be $\{1,9\},\{2,7\},\{3,5\},\{4,7\}$. Then $r_1,\dots,r_4=0,-1,-2,1$, and the tokens $-2,-1,0,1,2$ end with the values $3,2,2,4,3$. Token $0$ moves
+from $0$ to $1$ in step $1$ and to $2$ in step $4$. It yields the blue path $9,2,8,3,7,5,6$, which misses the vertices $1$ and $4$. \end{example}
+
+\begin{lemma}\label{walk} If $|j|\le k-1$ and token $j$ has final value $v$, then some ralt-path misses at most $v$ vertices. \end{lemma}
+\begin{proof} Let $t(x)$ and $v(x)$ be the position and the value of token $j$ after step $x$, and let $y(x)=N+t(x)-x$, the right vertex on which the walk stands as long as $y(x)>x$. We show by induction that for all $x\ge x_0:=\max(j,0)$ one of the following holds.
+\begin{enumerate}[label=\textup{(\Alph*)},nosep]
+\item $x<y(x)\le N$, and some ralt-path ends at the right vertex $y(x)$, has all its left vertices in $[1,x]$, and misses at most $v(x)$ vertices of $[1,x]\cup[y(x),N]$.
+\item $y(x)\le x$, and some ralt-path misses at most $v(x)$ vertices of $K_N$.
+\end{enumerate}
+\emph{Start.} Let $j\le0$. Then $x_0=0$ and $y=N+j\ge1$. The one-vertex path $y$ misses the $|j|=v$ vertices above $y$, so (A) holds.
+Let $j\ge1$. By~\eqref{r}, the steps $z<j$ do not touch position $j$, and step $j$ can move the token only to $j-1$. So at $x_0=j$ either $y=N$ and $v=j$, or $y=N-1$ and $v=j+1$. The one-vertex path $y$ misses $j+(N-y)=v$ vertices of
+$[1,j]\cup[y,N]$, so (A) holds if $y>j$. If $y\le j$, then $y\ne N$ because $j<k\le N$, so $y=N-1$ and $v=j+1\ge N$, and any one-vertex path gives (B).
+
+\emph{Step from $x$ to $z=x+1$.} Write $t,y,v$ for the old values. As $y=N+t-z+1$, we have $r_z=t$ if and only if $z<y$ and $zy$ is red, and $r_z=t-1$ if and only if $z<y-1$ and $z(y-1)$ is red.
+
+Suppose first that $y\le z$. Then some ralt-path misses at most $v$ vertices of $K_N$. This is (B), or it is (A) with $y=x+1$, where $[1,x]\cup[y,N]$ is everything. By~\eqref{r}, $t\le2z-1-N<r_z$ if $r_z$ is defined, so the token rests, $y(z)=y-1\le z$, and (B) holds.
+
+Now let $y>z$. Then (A) holds for $x$, and there are three cases.
+\begin{enumerate}[label=\textup{\arabic*.},nosep]
+\item \emph{$zy$ is red.} The token moves to $t+1$ and $y(z)=y>z$. Keep the path. It also misses $z$, and $v$ has grown by $1$, so (A) holds.
+\item \emph{$z(y-1)$ is red}, so $y-1>z$. The token moves to $t-1$ and $y(z)=y-2\ge z$. Since $z$ has only one red edge to the right, $zy$ is blue, and so is $z(y-2)$ if $y-2>z$. Append $z$, and then $y-2$ if $y-2>z$. Only $y-1$ is newly missed, so (B) holds if $y-2=z$, and (A) holds otherwise.
+\item \emph{Otherwise} the token rests and $y(z)=y-1\ge z$. The edge $zy$ is blue, and so is $z(y-1)$ if $y-1>z$. Append $z$. If $y-1=z$, nothing is newly missed, and (B) holds. If $y-1>z$, append $y-1$ as well, and (A) holds.
+\end{enumerate}
+After step $N$, (A) is impossible, so (B) holds. \end{proof}
+
+\begin{lemma}\label{cheap} If $N\le k^2$, some token $j$ with $|j|\le k-1$ has final value at most $k-1$. \end{lemma}
+\begin{proof} Suppose not. Let $c(v)=\lceil\max(k-v,0)/2\rceil$, which is $0$ exactly when $v\ge k$, and let $C$ be the sum of $c(\text{value})$ over the tokens $j$ with $|j|\le k-1$. At the start
+\[ C=\sum_{|j|<k}\Big\lceil\frac{k-|j|}2\Big\rceil=\sum_{i=1}^{k}\Big(\Big\lceil\frac i2\Big\rceil+\Big\lceil\frac{i-1}2\Big\rceil\Big)=\sum_{i=1}^k i=\frac{k(k+1)}2, \]
+and at the end $C=0$. Note that $c(v+1)=c(v)-1$ if $v<k$ and $k-v$ is odd, and $c(v+1)=c(v)$ otherwise. The two values raised in a step belong to tokens on adjacent positions, so they have different parity. Hence $C$ drops by at most $1$ in each step.
+If $C$ drops in step $z$, one of the two tokens had value $v\le k-1$ before the step. Its position then, $t\in\{r_z,r_z+1\}$, satisfies $|t|\le v$, so $r_z\le k-1$, and~\eqref{r} gives $2z\le N+k-1$. So at most $(N+k-1)/2$ steps lower $C$.
+Therefore $k(k+1)\le N+k-1$, that is, $N\ge k^2+1$, a contradiction. \end{proof}
+
+Lemmas~\ref{walk} and~\ref{cheap} prove Proposition~\ref{U}.
+
+\section{Proof of Proposition~\ref{L}}
+Let $T=k(k+1)/2$, so that $T\le k^2<N$, and cut $1,\dots,T$ into consecutive blocks $B_0,\dots,B_{k-1}$ with $|B_i|=k-i$. The $(j+1)$-st element of $B_i$ has the \emph{code} $(i,j)$, where $0\le j\le k-i-1$, and $T+1$ has the code $(k,0)$. We define $\chi_{N,k}$ as follows: for $x<y$, the
+edge $xy$ is red if and only if $x\le T$ and $x+y=N+1+i-j$, where $(i,j)$ is the code of $x$. This coloring is good, since $x$ determines $y$.
+
+The block $B_i$ is aimed at ralt-paths that have missed exactly $i$ vertices on the left. At the vertex with code $(i,j)$ such a path meets a red edge if it has missed exactly $j$ vertices on the right. So after $B_i$ it has missed at least $k-i$ vertices on the right, hence at least $k$ in total, or it has missed a vertex of $B_i$ and a later block takes over.
+For $k=3$ and $N=10$ the blocks are $\{1,2,3\},\{4,5\},\{6\}$ and the red edges are $\{1,10\},\{2,8\},\{3,6\},\{4,8\},\{5,6\},\{6,7\}$. A longest ralt-path is $10,2,9,3,7,4,5$, which misses $1$, $6$ and $8$.
+
+Consider a ralt-path with $l$ left vertices that misses $\lambda$ vertices, and suppose that $\lambda\le k-1$. Put $p_0=0$. For $1\le x\le p_l+1$ let $m$ be the number of left vertices below $x$, and let $s(x)=x-1-m$ be the number of missed vertices below $x$. Let $u(x)$
+be the number of missed vertices above $q_m$, or above $q_{m-1}$ if the path stops at $p_m$. Vertices below $x$ are at most $p_l$ and thus smaller than every right vertex, so the two sets of missed vertices are disjoint, and $s(x)+u(x)\le\lambda\le k-1$.
+
+\begin{lemma}\label{code} Under the assumption $\lambda\le k-1$, let $1\le x\le\min(T,p_l)+1$ have the code $(i,j)$. Then $s(x)\ge i+1$, or $s(x)=i$ and $u(x)\ge j$. \end{lemma}
+\begin{proof} We use induction on $x$. For $x=1$ the code is $(0,0)$ and $s(1)=0$. Now go from $x$, with code $(i,j)$, to $x+1$, whose code is $(i,j+1)$, or $(i+1,0)$ if $j=k-i-1$. Here $x\le p_l$, so $x$ is missed or a left vertex, and $x\le T$, so the coloring rule applies to $x$.
+
+If $x$ is missed, then $s(x+1)=s(x)+1\ge i+1$, which is enough for both codes.
+
+If $x=p_{m+1}$, then $s(x+1)=s(x)=:s$ and $u(x+1)\ge u(x)=:u$. Here $x=s+m+1$ and $q_m=N-m-u$, so $x+q_m=N+1+s-u$. As $xq_m$ is blue, $s-u\ne i-j$. If $s\ge i+1$, we are done for both codes. If $s=i$, then $u\ge j$ and $u\ne j$, so $u\ge j+1$. This is enough for the code
+$(i,j+1)$, and $j=k-i-1$ is impossible, as it would give $s+u\ge k$. \end{proof}
+
+If $p_l\ge T$, then Lemma~\ref{code} at $T+1$ gives $s(T+1)\ge k>\lambda$, which is impossible. So $x:=p_l+1\le T$. Let $(i,j)$ be the code of $x$ and $e=k-i\ge1$. Then $j\le e-1$, $s:=s(x)\ge i$ and $2x=2T-e(e+1)+2j+2$, as $B_i,\dots,B_{k-1}$ have $e(e+1)/2$ elements in total. The path has at most $2l+1$ vertices, and $l=x-1-s$. Hence
+\[ \lambda\ \ge\ N-1-2(x-1-s)\ \ge\ k^2+2+2i-2x\ =\ k+e^2-e-2j\ \ge\ k+(e-1)(e-2)\ \ge\ k, \]
+a contradiction. This proves Proposition~\ref{L}.
+
+\section{Proof of Theorem~\ref{main}}
+\textbf{(b)} The case $b=1$ is trivial. Let $b\ge2$, $k=\floor{\frac12+\sqrt{b-1}}\ge1$ and $M=b+k$. From $k-\frac12\le\sqrt{b-1}<k+\frac12$ we get $k^2-k+1\le b-1\le k^2+k$, so $k^2+2\le M\le(k+1)^2$.
+The integers $i^2+1\le M$ with $i\ge1$ are those with $i\le k$, and $M$ is not one of them, so $M$ is the $b$-th positive integer not of this form.
+
+\emph{Upper bound.} By Proposition~\ref{U} with $k+1$ in place of $k$, every good coloring of $K_M$ has a ralt-path on at least $M-k=b$ vertices and hence a blue $P_b^{\ralt}$.
+
+\emph{Lower bound.} By Proposition~\ref{L}, all ralt-paths of $\chi_{M-1,k}$ have at most $M-1-k=b-1$ vertices. The restrictions of this coloring to $[1,N']$ settle all $N'<M$.
+
+\medskip\noindent\textbf{(a)} Let $b\ge2$, $k=\floor{\frac12+\sqrt b}\ge1$ and $M=b+k$. Now $k^2-k+1\le b\le k^2+k$, so $k^2+1\le M\le k^2+2k$. Exactly $k$ squares are at most $M$, and $M$ is not a square, so $M$ is the $b$-th nonsquare.
+
+\emph{Upper bound.} Given a good coloring of $K_M$, add a vertex $M+1$ joined in blue to all others. As $M+1\le(k+1)^2$, Proposition~\ref{U} gives a ralt-path on at least $M+1-k=b+1$ vertices. Delete its first vertex, which is its largest. This leaves an alt-path in $K_M$ on at least $b$ vertices.
+
+\emph{Lower bound.} Let $N=M-1\ge2$ and $\chi=\chi_{M,k}$. In $\chi$ the edge $\{1,M\}$ is red, and it is the only red edge at $M$. Indeed, if $x$ has the code $(i,j)$ and $xM$ is red, then $x=1+i-j$. But $x\ge1+i+j$, with equality only if $i=0$, since $|B_0|=k\ge i+1\ge2$ if $i\ge1$. So $i=j=0$ and $x=1$.
+
+Let $\chi'$ be the restriction of $\chi$ to $[1,N]$ with $\{1,N\}$ recolored red. It is good, since $\{1,M\}$ was the red edge at~$1$. Let $p_1,q_1,\dots$ be an alt-path of $\chi'$ on $n$ vertices. If $p_1\ne1$, then $M,p_1,q_1,\dots$ is a ralt-path of $\chi$. If $p_1=1$, then $q_1\ne N$ if there is a $q_1$, so $N$ is not on the path, and
+$N,1,q_1,\dots$ is a ralt-path of $\chi$, as $\{1,N\}$ is blue in $\chi$. In both cases $n+1\le M-k=b$ by Proposition~\ref{L}. So $\chi'$ and its restrictions to $[1,N']$ have no blue $P_b^{\alt}$. \qed
+
+\section{Formal verification}
+The formulas of Theorem~\ref{main} and the path form are formalized in Lean~4~\cite{Lean} with Mathlib~\cite{Mathlib} (version 4.36.0), starting from the definitions of ordered copies and ordered Ramsey numbers.
+The only axioms used are the standard ones: \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The descriptions as the $b$-th nonsquare and the $b$-th integer not of the form $i^2+1$, and Corollary~\ref{alt}, are not formalized.
+Independently of the proof, a program checked the path form on all good colorings of $K_N$ for $2\le N\le9$.
+
+\bigskip\noindent\textbf{Generative AI.} The author used Claude (Anthropic) in developing the proof, code and text, and takes full responsibility for the content.
+
+\noindent\textbf{Code availability.} The code is archived at \href{https://doi.org/10.5281/zenodo.25647447}{doi:10.5281/zenodo.25647447}.
+
+\begin{thebibliography}{10}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{BCKK} M.~Balko, J.~Cibulka, K.~Kr\'al and J.~Kyn\v cl, Ramsey numbers of ordered graphs, \emph{Electron.\ J. Combin.} \textbf{27} (2020) \#P1.16, \href{https://doi.org/10.37236/7816}{doi:10.37236/7816}.
+\bibitem{BDSS} N.~Ba\v si\'c, I.~Damnjanovi\'c, D.~Stevanovi\'c and I.~Sto\v si\'c, Some results on small ordered and cyclic Ramsey numbers, 2026, \href{https://arxiv.org/abs/2604.16188}{arXiv:2604.16188}.
+\bibitem{CFLS} D.~Conlon, J.~Fox, C.~Lee and B.~Sudakov, Ordered Ramsey numbers, \emph{J. Combin.\ Theory Ser.\ B} \textbf{122} (2017) 353--383, \href{https://doi.org/10.1016/j.jctb.2016.06.007}{doi:10.1016/j.jctb.2016.06.007}.
+\bibitem{DD} I.~Damnjanovi\'c and I.~\DJ or\dj evi\'c, Computation of small reflective and dihedral Ramsey numbers, 2026, \href{https://arxiv.org/abs/2607.06817}{arXiv:2607.06817}.
+\bibitem{DFMM} I.~Damnjanovi\'c, D.~Furmanov, J.\,A.~Maccarello and J.~Menet, On the cyclic and dihedral Ramsey numbers of separated caterpillars and nested matchings, 2026, \href{https://arxiv.org/abs/2611.26896}{arXiv:2611.26896}.
+\bibitem{KLPSY} G.~Kucheriya, A.~Lo, J.~Petr, A.~Sgueglia and J.~Yan, Ordered Ramsey and Tur\'an numbers of alternating paths and their variants, 2026, \href{https://arxiv.org/abs/2603.12358}{arXiv:2603.12358}.
+\bibitem{KPY} G.~Kucheriya, J.~Petr and J.~Yan, New results on cyclic and ordered Ramsey numbers, 2026, \href{https://arxiv.org/abs/2611.08375}{arXiv:2611.08375}.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in: \emph{Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381, \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{Lean} L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in: \emph{Automated Deduction -- CADE 28}, Springer, 2021, 625--635, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{Z3} lvgeek200110-hub (GitHub user), \emph{OrderedRamseyZ3}, software repository, commit 4f20ae9, 17 October 2026, \url{https://github.com/lvgeek200110-hub/OrderedRamseyZ3}.
+\end{thebibliography}
+\end{document}

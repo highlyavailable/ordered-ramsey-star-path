@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Ordered Ramsey numbers of a three-vertex star versus alternating paths"
+type: software
+authors:
+  - family-names: Bryant
+    given-names: "Peter W."
+license: Apache-2.0
+version: 1.0.0
+doi: 10.5281/zenodo.25647447
