@@ -25,7 +25,7 @@ Run these inside `check/`. The first three do not use the proof.
   `cc -O2 -o bf bf_definition.c -lm && ./bf`
 - `published_rows.py` compares the formulas with the 64 values in the first rows of Tables 4, 7, 12 and 13 of arXiv:2604.16188.
   `python3 published_rows.py`
-- `sat.py` checks both formulas from the definition with the SAT solver CaDiCaL that ships with Lean 4.36.0. They hold for 2 <= b <= 20 (`sat.log`). For b = 21 to 24 only the lower bound was confirmed, because the other half hit the one-minute time limit.
+- `sat.py` checks both formulas from the definition with the SAT solver CaDiCaL that ships with Lean 4.36.0. They hold for 2 <= b <= 20 (`sat.log`). For b = 21 to 24 only the lower bound was confirmed, because the other half hit the one-minute time limit (`?` in `sat2.log`).
   `python3 sat.py 2 20`
 - `lower.c` computes the longest blue paths of the explicit colorings of the proof and prints only failures.
   `cc -O2 -o lower lower.c && ./lower 120`
@@ -34,4 +34,4 @@ Run these inside `check/`. The first three do not use the proof.
 
 Code: Apache 2.0 (`LICENSE`). Paper: CC BY 4.0. Tools used, including AI, are disclosed in the paper.
 
-The files archived on Zenodo are tagged `v1.0.0`.
+The files archived on Zenodo are tagged `v1.0.1`. The first version, `v1.0.0`, lacked the credit to Barát, Freschi and Tóth in the paper.

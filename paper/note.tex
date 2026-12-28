@@ -1,5 +1,5 @@
 \documentclass[12pt]{article}
-\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[a4paper,hmargin=2.2cm,vmargin=2cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,enumitem}
@@ -58,7 +58,7 @@ Indeed, the Ramsey numbers increase with $b$, so each $n$ is the number of $b\ge
 
 \paragraph{Earlier work.} We found no formula for these numbers in the literature. Damnjanovi\'c and \DJ or\dj evi\'c~\cite{DD} list the ordered Ramsey numbers of alternating paths versus stars among those with no known or conjectured general formula.
 Our values agree with the computer certificates in~\cite{Z3}, which cover $\Ro(\Sc,P_b^{\alt})$ for $3\le b\le20$. The upper bound $2b-1$ for both numbers in Theorem~\ref{main} follows from~\cite[Theorem~4.24]{BDSS}, since both paths are subgraphs of $K_b$.
-Kucheriya, Lo, Petr, Sgueglia and Yan~\cite[Theorem~2]{KLPSY} determined the maximum number of edges of an ordered graph without a $P_n^{\alt}$. A coloring without a red $\Sc$ has at most $N-1$ red edges, so their theorem gives a blue alternating path that misses about $\sqrt{2N}$ vertices. In the worst case the exact number is $\floor{\sqrt N}$.
+Kucheriya, Lo, Petr, Sgueglia and Yan~\cite[Theorem~2]{KLPSY} and, independently, Bar\'at, Freschi and T\'oth~\cite[Theorem~2.10]{BFT} (for even~$n$) determined the maximum number of edges of an ordered graph without a $P_n^{\alt}$. A coloring without a red $\Sc$ has at most $N-1$ red edges, so this result gives a blue alternating path that misses about $\sqrt{2N}$ vertices. In the worst case the exact number is $\floor{\sqrt N}$.
 
 \section{Reformulation}
 A coloring is \emph{good} if it has no red $\Sc$, that is, if every vertex $z$ has at most one red edge $zw$ with $w>z$. A \emph{ralt-path} is a sequence $q_0,p_1,q_1,p_2,q_2,\dots$, stopping anywhere, with
@@ -162,8 +162,9 @@ Independently of the proof, a program checked the path form on all good coloring
 
 \noindent\textbf{Code availability.} The code is archived at \href{https://doi.org/10.5281/zenodo.25647447}{doi:10.5281/zenodo.25647447}.
 
-\begin{thebibliography}{10}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\begin{thebibliography}{11}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{BCKK} M.~Balko, J.~Cibulka, K.~Kr\'al and J.~Kyn\v cl, Ramsey numbers of ordered graphs, \emph{Electron.\ J. Combin.} \textbf{27} (2020) \#P1.16, \href{https://doi.org/10.37236/7816}{doi:10.37236/7816}.
+\bibitem{BFT} J.~Bar\'at, A.~Freschi and G.~T\'oth, Matchings avoiding ordered patterns, 2025, \href{https://arxiv.org/abs/2512.15461}{arXiv:2512.15461}.
 \bibitem{BDSS} N.~Ba\v si\'c, I.~Damnjanovi\'c, D.~Stevanovi\'c and I.~Sto\v si\'c, Some results on small ordered and cyclic Ramsey numbers, 2026, \href{https://arxiv.org/abs/2604.16188}{arXiv:2604.16188}.
 \bibitem{CFLS} D.~Conlon, J.~Fox, C.~Lee and B.~Sudakov, Ordered Ramsey numbers, \emph{J. Combin.\ Theory Ser.\ B} \textbf{122} (2017) 353--383, \href{https://doi.org/10.1016/j.jctb.2016.06.007}{doi:10.1016/j.jctb.2016.06.007}.
 \bibitem{DD} I.~Damnjanovi\'c and I.~\DJ or\dj evi\'c, Computation of small reflective and dihedral Ramsey numbers, 2026, \href{https://arxiv.org/abs/2607.06817}{arXiv:2607.06817}.
